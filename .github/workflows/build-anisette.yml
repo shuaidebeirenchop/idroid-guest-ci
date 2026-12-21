@@ -17,6 +17,24 @@ jobs:
           git clone --depth 1 -b v0.1.3 https://github.com/apple-auth/apple-auth.git deps/apple-auth
           git clone --depth 1 -b v3.6.2 --recurse-submodules --shallow-submodules https://github.com/Mbed-TLS/mbedtls.git deps/mbedtls
           git clone --depth 1 https://github.com/GIT-LINCC/nx789j-hakios-ios26.git deps/hakios
+      - name: Patch hakios sources for apple-auth v0.1.3 API
+        run: |
+          python3 - <<'PY'
+          p = 'deps/hakios/userland/redwood_anisetted.mm'
+          s = open(p).read()
+          old = '''\t\t\tauto ps = std::make_unique<apple_auth::ProvisioningSession>(
+\t\t\t    apple_auth::ByteView(spim_bytes.data(), spim_bytes.size()),
+\t\t\t    hw, (uint32_t)now, eff_dsid);'''
+          new = '''\t\t\tauto ps = is_store_amd
+\t\t\t    ? std::make_unique<apple_auth::ProvisioningSession>(
+\t\t\t          apple_auth::ByteView(spim_bytes.data(), spim_bytes.size()),
+\t\t\t          hw, (uint32_t)now, apple_auth::ProfileKind::store)
+\t\t\t    : std::make_unique<apple_auth::ProvisioningSession>(
+\t\t\t          apple_auth::ByteView(spim_bytes.data(), spim_bytes.size()),
+\t\t\t          hw, (uint32_t)now, apple_auth::ProfilePlatform::mac);'''
+          assert old in s, 'target ProvisioningSession call not found'
+          open(p, 'w').write(s.replace(old, new, 1))
+          PY
       - name: Build
         id: build
         run: |

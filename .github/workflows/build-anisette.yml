@@ -36,17 +36,18 @@ jobs:
       - name: Collect outputs
         if: always()
         run: |
+          set -x
           mkdir -p bin logs
-          cp patch.log build-anisette.log logs/ 2>/dev/null || true
-          cp out/redwood_anisetted out/redwood_fpdec out/redwood_bio_ctl \
+          cp -v patch.log build-anisette.log logs/ 2>/dev/null || true
+          cp -v out/redwood_anisetted out/redwood_fpdec out/redwood_bio_ctl \
              out/libredwood26_store.dylib out/libredwood26_fp.dylib bin/ 2>/dev/null || true
-          ls -l bin logs
+          ls -la bin logs
       - name: Commit results
         if: always()
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A logs bin 2>/dev/null || git add -A logs 2>/dev/null || true
+          git add -f -A logs bin 2>/dev/null || git add -f -A logs 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "build-anisette outputs (status ${{ steps.build.outputs.status }})"
             git pull --rebase origin main

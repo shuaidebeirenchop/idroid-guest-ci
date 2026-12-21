@@ -70,8 +70,28 @@ xcrun --sdk iphoneos clang -arch arm64e -isysroot "$SDK" -miphoneos-version-min=
   "$DEPS/hakios/userland/redwood_bio_ctl.c" -o "$OUT/redwood_bio_ctl"
 codesign -f -s - "$OUT/redwood_bio_ctl"
 
-file "$OUT/redwood_anisetted" "$OUT/redwood_fpdec" "$OUT/redwood_bio_ctl"
+# Store / accountsd / akd compatibility dylib (injected as a tweak into daemons).
+xcrun --sdk iphoneos clang -arch arm64e -isysroot "$SDK" -miphoneos-version-min=26.0 \
+  -Os -fobjc-arc -fblocks -dynamiclib -Wall -Wextra \
+  -install_name /redwood/lib/libredwood26_store.dylib \
+  -I"$DEPS/hakios/userland" \
+  -framework Foundation -framework CoreFoundation -framework Security -lobjc \
+  "$DEPS/hakios/userland/inject_store26.m" -o "$OUT/libredwood26_store.dylib"
+codesign -f -s - "$OUT/libredwood26_store.dylib"
+
+# Installer / FileProvider / HFSX FairPlay guard dylib.
+xcrun --sdk iphoneos clang -arch arm64e -isysroot "$SDK" -miphoneos-version-min=26.0 \
+  -Os -dynamiclib -Wall -Wextra \
+  -install_name /redwood/lib/libredwood26_fp.dylib \
+  -I"$DEPS/hakios/userland" \
+  -lobjc \
+  "$DEPS/hakios/userland/inject_fp26.c" -o "$OUT/libredwood26_fp.dylib"
+codesign -f -s - "$OUT/libredwood26_fp.dylib"
+
+file "$OUT/redwood_anisetted" "$OUT/redwood_fpdec" "$OUT/redwood_bio_ctl" "$OUT/libredwood26_store.dylib" "$OUT/libredwood26_fp.dylib"
 otool -L "$OUT/redwood_anisetted"
 otool -L "$OUT/redwood_fpdec"
 otool -L "$OUT/redwood_bio_ctl"
+otool -L "$OUT/libredwood26_store.dylib"
+otool -L "$OUT/libredwood26_fp.dylib"
 ls -l "$OUT"

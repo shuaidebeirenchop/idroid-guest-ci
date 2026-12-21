@@ -1,0 +1,58 @@
+#!/bin/bash
+set -euo pipefail
+ROOT="$PWD"
+DEPS="$ROOT/deps"
+OUT="$ROOT/out"
+rm -rf "$OUT"
+mkdir -p "$OUT"
+SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+echo "SDK=$SDK"
+xcrun --sdk iphoneos clang --version
+COMMON=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64e -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0 -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO)
+
+cmake -S "$DEPS/mbedtls" -B "$OUT/mbedtls" "${COMMON[@]}" \
+  -DENABLE_TESTING=OFF -DENABLE_PROGRAMS=OFF \
+  -DUSE_SHARED_MBEDTLS_LIBRARY=OFF -DUSE_STATIC_MBEDTLS_LIBRARY=ON \
+  -DCMAKE_INSTALL_PREFIX="$OUT/mbedtls-install"
+cmake --build "$OUT/mbedtls" --parallel 4
+cmake --install "$OUT/mbedtls" --prefix "$OUT/mbedtls-install"
+
+cmake -S "$DEPS/apple-auth" -B "$OUT/apple-auth" "${COMMON[@]}" \
+  -DCMAKE_PREFIX_PATH="$OUT/mbedtls-install" \
+  -DCMAKE_FIND_ROOT_PATH="$OUT/mbedtls-install" \
+  -DAPPLE_AUTH_WITH_CLIENT=OFF -DAPPLE_AUTH_WITH_CURL=OFF \
+  -DAPPLE_AUTH_BUILD_EXAMPLES=OFF -DBUILD_SHARED_LIBS=OFF \
+  -DCMAKE_INSTALL_PREFIX="$OUT/apple-auth-install"
+cmake --build "$OUT/apple-auth" --target apple_auth --parallel 4
+cmake --install "$OUT/apple-auth" --prefix "$OUT/apple-auth-install"
+
+libtool -static -o "$OUT/libapple_auth_arm64e.a" \
+  "$OUT/apple-auth-install"/lib/libapple_auth*.a "$OUT/mbedtls-install"/lib/*.a
+mkdir -p "$OUT/aa_inc"
+cp -R "$OUT/apple-auth-install/include/"* "$OUT/aa_inc/"
+
+xcrun --sdk iphoneos clang++ -arch arm64e -isysroot "$SDK" -miphoneos-version-min=26.0 \
+  -std=c++20 -Os -fobjc-arc -Wall -Wextra -Werror \
+  -I"$DEPS/apple-auth/include" -I"$OUT/aa_inc" \
+  "$DEPS/hakios/userland/redwood_anisetted.mm" \
+  "$OUT/libapple_auth_arm64e.a" \
+  -framework Foundation -framework Security \
+  -o "$OUT/redwood_anisetted"
+codesign -f -s - "$OUT/redwood_anisetted"
+codesign -v "$OUT/redwood_anisetted"
+
+xcrun --sdk iphoneos clang -arch arm64e -isysroot "$SDK" -miphoneos-version-min=26.0 \
+  -Os -Wall -Wextra -I"$DEPS/hakios/userland" \
+  "$DEPS/hakios/userland/redwood_fpdec.c" -o "$OUT/redwood_fpdec"
+codesign -f -s - "$OUT/redwood_fpdec"
+
+xcrun --sdk iphoneos clang -arch arm64e -isysroot "$SDK" -miphoneos-version-min=26.0 \
+  -Os -Wall -Wextra -I"$DEPS/hakios/userland" \
+  "$DEPS/hakios/userland/redwood_bio_ctl.c" -o "$OUT/redwood_bio_ctl"
+codesign -f -s - "$OUT/redwood_bio_ctl"
+
+file "$OUT/redwood_anisetted" "$OUT/redwood_fpdec" "$OUT/redwood_bio_ctl"
+otool -L "$OUT/redwood_anisetted"
+otool -L "$OUT/redwood_fpdec"
+otool -L "$OUT/redwood_bio_ctl"
+ls -l "$OUT"

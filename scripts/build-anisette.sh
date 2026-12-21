@@ -14,8 +14,11 @@ cmake -S "$DEPS/mbedtls" -B "$OUT/mbedtls" "${COMMON[@]}" \
   -DENABLE_TESTING=OFF -DENABLE_PROGRAMS=OFF \
   -DUSE_SHARED_MBEDTLS_LIBRARY=OFF -DUSE_STATIC_MBEDTLS_LIBRARY=ON \
   -DCMAKE_INSTALL_PREFIX="$OUT/mbedtls-install"
-cmake --build "$OUT/mbedtls" --parallel 4
-cmake --install "$OUT/mbedtls" --prefix "$OUT/mbedtls-install"
+cmake --build "$OUT/mbedtls" --target mbedcrypto mbedx509 --parallel 4
+mkdir -p "$OUT/mbedtls-install/lib" "$OUT/mbedtls-install/include"
+cp "$OUT/mbedtls/library/libmbedcrypto.a" "$OUT/mbedtls/library/libmbedx509.a" "$OUT/mbedtls-install/lib/"
+cp -R "$DEPS/mbedtls/include/"* "$OUT/mbedtls-install/include/"
+if [ -d "$OUT/mbedtls/include" ]; then cp -R "$OUT/mbedtls/include/"* "$OUT/mbedtls-install/include/" 2>/dev/null || true; fi
 
 cmake -S "$DEPS/apple-auth" -B "$OUT/apple-auth" "${COMMON[@]}" \
   -DCMAKE_PREFIX_PATH="$OUT/mbedtls-install" \

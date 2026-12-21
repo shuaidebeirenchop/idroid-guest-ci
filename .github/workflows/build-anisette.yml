@@ -15,7 +15,7 @@ jobs:
         run: |
           mkdir -p deps
           git clone --depth 1 -b v0.1.3 https://github.com/apple-auth/apple-auth.git deps/apple-auth
-          git clone --depth 1 -b v3.6.2 https://github.com/Mbed-TLS/mbedtls.git deps/mbedtls
+          git clone --depth 1 -b v3.6.2 --recurse-submodules --shallow-submodules https://github.com/Mbed-TLS/mbedtls.git deps/mbedtls
           git clone --depth 1 https://github.com/GIT-LINCC/nx789j-hakios-ios26.git deps/hakios
       - name: Build
         id: build

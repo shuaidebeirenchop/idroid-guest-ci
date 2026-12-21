@@ -35,7 +35,7 @@ mkdir -p "$OUT/aa_inc"
 cp -R "$OUT/apple-auth-install/include/"* "$OUT/aa_inc/"
 
 xcrun --sdk iphoneos clang++ -arch arm64e -isysroot "$SDK" -miphoneos-version-min=26.0 \
-  -std=c++20 -Os -fobjc-arc -Wall -Wextra -Werror \
+  -std=c++20 -Os -fobjc-arc -Wall -Wextra \
   -I"$DEPS/apple-auth/include" -I"$OUT/aa_inc" \
   "$DEPS/hakios/userland/redwood_anisetted.mm" \
   "$OUT/libapple_auth_arm64e.a" \

@@ -10,6 +10,22 @@ echo "SDK=$SDK"
 xcrun --sdk iphoneos clang --version
 COMMON=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=iphoneos -DCMAKE_OSX_ARCHITECTURES=arm64e -DCMAKE_OSX_DEPLOYMENT_TARGET=26.0 -DCMAKE_XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED=NO)
 
+# generate_kbsync lives in src/store/core.cpp, which CMake only adds with
+# APPLE_AUTH_WITH_TESTFLIGHT=ON (and that flag also requires curl/client).
+# We only need the store core symbols, so add the source directly.
+python3 - <<'PY'
+p = 'deps/apple-auth/CMakeLists.txt'
+s = open(p).read()
+if '    src/store/core.cpp)' not in s:
+    old = '    src/sap/certificate.cpp)'
+    assert old in s
+    s = s.replace(old, '    src/sap/certificate.cpp\n    src/store/core.cpp)', 1)
+    open(p, 'w').write(s)
+    print('patched CMakeLists: added src/store/core.cpp')
+else:
+    print('CMakeLists already includes store core')
+PY
+
 cmake -S "$DEPS/mbedtls" -B "$OUT/mbedtls" "${COMMON[@]}" \
   -DENABLE_TESTING=OFF -DENABLE_PROGRAMS=OFF \
   -DUSE_SHARED_MBEDTLS_LIBRARY=OFF -DUSE_STATIC_MBEDTLS_LIBRARY=ON \

@@ -1,0 +1,30 @@
+name: diagnose
+actions: write
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/runs?per_page=30" \
+            -o runs.json
+          python3 - <<'PY' > runs.txt
+          import json
+          d=json.load(open('runs.json'))
+          for r in d.get('workflow_runs',[]):
+              print(r.get('created_at'), r.get('name'), r.get('event'), r.get('status'), r.get('conclusion'), r.get('html_url'))
+          PY
+          cat runs.txt
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add runs.txt
+          git diff --cached --quiet || git commit -m diag
+          git push

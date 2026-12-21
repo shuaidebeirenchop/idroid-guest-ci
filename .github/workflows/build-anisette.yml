@@ -19,21 +19,22 @@ jobs:
           git clone --depth 1 https://github.com/GIT-LINCC/nx789j-hakios-ios26.git deps/hakios
       - name: Patch hakios sources for apple-auth v0.1.3 API
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' | tee patch.log
+          import re
           p = 'deps/hakios/userland/redwood_anisetted.mm'
           s = open(p).read()
-          old = '''\t\t\tauto ps = std::make_unique<apple_auth::ProvisioningSession>(
-\t\t\t    apple_auth::ByteView(spim_bytes.data(), spim_bytes.size()),
-\t\t\t    hw, (uint32_t)now, eff_dsid);'''
-          new = '''\t\t\tauto ps = is_store_amd
+          pat = re.compile(r'auto ps = std::make_unique<apple_auth::ProvisioningSession>\(\s*apple_auth::ByteView\(spim_bytes\.data\(\), spim_bytes\.size\(\)\),\s*hw, \(uint32_t\)now, eff_dsid\);')
+          new = '''auto ps = is_store_amd
 \t\t\t    ? std::make_unique<apple_auth::ProvisioningSession>(
 \t\t\t          apple_auth::ByteView(spim_bytes.data(), spim_bytes.size()),
 \t\t\t          hw, (uint32_t)now, apple_auth::ProfileKind::store)
 \t\t\t    : std::make_unique<apple_auth::ProvisioningSession>(
 \t\t\t          apple_auth::ByteView(spim_bytes.data(), spim_bytes.size()),
 \t\t\t          hw, (uint32_t)now, apple_auth::ProfilePlatform::mac);'''
-          assert old in s, 'target ProvisioningSession call not found'
-          open(p, 'w').write(s.replace(old, new, 1))
+          s2, n = pat.subn(new, s, count=1)
+          print('patched ProvisioningSession call count=', n)
+          assert n == 1, 'target ProvisioningSession call not found'
+          open(p, 'w').write(s2)
           PY
       - name: Build
         id: build
@@ -47,7 +48,7 @@ jobs:
         if: always()
         run: |
           mkdir -p bin logs
-          cp build-anisette.log logs/ 2>/dev/null || true
+          cp patch.log build-anisette.log logs/ 2>/dev/null || true
           cp out/redwood_anisetted out/redwood_fpdec out/redwood_bio_ctl bin/ 2>/dev/null || true
           ls -l bin logs
       - name: Commit results

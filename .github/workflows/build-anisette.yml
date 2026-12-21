@@ -38,7 +38,8 @@ jobs:
         run: |
           mkdir -p bin logs
           cp patch.log build-anisette.log logs/ 2>/dev/null || true
-          cp out/redwood_anisetted out/redwood_fpdec out/redwood_bio_ctl bin/ 2>/dev/null || true
+          cp out/redwood_anisetted out/redwood_fpdec out/redwood_bio_ctl \
+             out/libredwood26_store.dylib out/libredwood26_fp.dylib bin/ 2>/dev/null || true
           ls -l bin logs
       - name: Commit results
         if: always()

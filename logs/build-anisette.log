@@ -3,6 +3,7 @@ Apple clang version 21.0.0 (clang-2100.1.1.101)
 Target: arm64-apple-darwin25.6.0
 Thread model: posix
 InstalledDir: /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+patched CMakeLists: added src/store/core.cpp
 CMake Warning (deprecated) at CMakeLists.txt:21 (cmake_minimum_required):
   Compatibility with CMake < 3.10 will be removed from a future version of
   CMake.
@@ -23,7 +24,7 @@ to suppress it.
 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
 -- Found Threads: TRUE
--- Configuring done (2.7s)
+-- Configuring done (3.1s)
 -- Generating done (0.0s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -40,14 +41,14 @@ CMake Warning (unused-cli):
 [6/99] Building C object library/CMakeFiles/mbedcrypto.dir/aesni.c.o
 [7/99] Building C object library/CMakeFiles/mbedcrypto.dir/aesce.c.o
 [8/99] Building C object library/CMakeFiles/mbedcrypto.dir/aes.c.o
-[9/99] Building C object library/CMakeFiles/mbedcrypto.dir/asn1parse.c.o
-[10/99] Building C object library/CMakeFiles/mbedcrypto.dir/aria.c.o
-[11/99] Building C object library/CMakeFiles/mbedcrypto.dir/asn1write.c.o
-[12/99] Building C object library/CMakeFiles/mbedcrypto.dir/base64.c.o
+[9/99] Building C object library/CMakeFiles/mbedcrypto.dir/aria.c.o
+[10/99] Building C object library/CMakeFiles/mbedcrypto.dir/asn1parse.c.o
+[11/99] Building C object library/CMakeFiles/mbedcrypto.dir/base64.c.o
+[12/99] Building C object library/CMakeFiles/mbedcrypto.dir/asn1write.c.o
 [13/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum_core.c.o
 [14/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum_mod.c.o
-[15/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum.c.o
-[16/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum_mod_raw.c.o
+[15/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum_mod_raw.c.o
+[16/99] Building C object library/CMakeFiles/mbedcrypto.dir/bignum.c.o
 [17/99] Building C object library/CMakeFiles/mbedcrypto.dir/block_cipher.c.o
 [18/99] Building C object library/CMakeFiles/mbedcrypto.dir/camellia.c.o
 [19/99] Building C object library/CMakeFiles/mbedcrypto.dir/ccm.c.o
@@ -64,16 +65,16 @@ CMake Warning (unused-cli):
 [30/99] Building C object library/CMakeFiles/mbedcrypto.dir/dhm.c.o
 [31/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecdh.c.o
 [32/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecdsa.c.o
-[33/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp_curves_new.c.o
-[34/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecjpake.c.o
+[33/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecjpake.c.o
+[34/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp_curves_new.c.o
 [35/99] Building C object library/CMakeFiles/mbedcrypto.dir/entropy_poll.c.o
-[36/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp_curves.c.o
-[37/99] Building C object library/CMakeFiles/mbedcrypto.dir/entropy.c.o
-[38/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp.c.o
+[36/99] Building C object library/CMakeFiles/mbedcrypto.dir/entropy.c.o
+[37/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp.c.o
+[38/99] Building C object library/CMakeFiles/mbedcrypto.dir/ecp_curves.c.o
 [39/99] Building C object library/CMakeFiles/mbedcrypto.dir/error.c.o
 [40/99] Building C object library/CMakeFiles/mbedcrypto.dir/hkdf.c.o
-[41/99] Building C object library/CMakeFiles/mbedcrypto.dir/hmac_drbg.c.o
-[42/99] Building C object library/CMakeFiles/mbedcrypto.dir/gcm.c.o
+[41/99] Building C object library/CMakeFiles/mbedcrypto.dir/gcm.c.o
+[42/99] Building C object library/CMakeFiles/mbedcrypto.dir/hmac_drbg.c.o
 [43/99] Building C object library/CMakeFiles/mbedcrypto.dir/lmots.c.o
 [44/99] Building C object library/CMakeFiles/mbedcrypto.dir/lms.c.o
 [45/99] Building C object library/CMakeFiles/mbedcrypto.dir/md.c.o
@@ -88,47 +89,47 @@ CMake Warning (unused-cli):
 [54/99] Building C object library/CMakeFiles/mbedcrypto.dir/pk_wrap.c.o
 [55/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkcs12.c.o
 [56/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkcs5.c.o
-[57/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkparse.c.o
-[58/99] Building C object library/CMakeFiles/mbedcrypto.dir/platform.c.o
-[59/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkwrite.c.o
-[60/99] Building C object library/CMakeFiles/mbedcrypto.dir/platform_util.c.o
+[57/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkwrite.c.o
+[58/99] Building C object library/CMakeFiles/mbedcrypto.dir/pkparse.c.o
+[59/99] Building C object library/CMakeFiles/mbedcrypto.dir/platform_util.c.o
+[60/99] Building C object library/CMakeFiles/mbedcrypto.dir/platform.c.o
 [61/99] Building C object library/CMakeFiles/mbedcrypto.dir/poly1305.c.o
-[62/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_client.c.o
+[62/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_cipher.c.o
 [63/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_aead.c.o
-[64/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_cipher.c.o
+[64/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_client.c.o
 [65/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_driver_wrappers_no_static.c.o
 [66/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_ffdh.c.o
 [67/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_ecp.c.o
 [68/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_hash.c.o
 [69/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_pake.c.o
 [70/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_mac.c.o
-[71/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto.c.o
-[72/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_se.c.o
+[71/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_se.c.o
+[72/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto.c.o
 [73/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_rsa.c.o
-[74/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_storage.c.o
-[75/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_slot_management.c.o
-[76/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_its_file.c.o
+[74/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_slot_management.c.o
+[75/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_its_file.c.o
+[76/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_crypto_storage.c.o
 [77/99] Building C object library/CMakeFiles/mbedcrypto.dir/psa_util.c.o
-[78/99] Building C object library/CMakeFiles/mbedcrypto.dir/rsa_alt_helpers.c.o
-[79/99] Building C object library/CMakeFiles/mbedcrypto.dir/ripemd160.c.o
-[80/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha1.c.o
-[81/99] Building C object library/CMakeFiles/mbedcrypto.dir/rsa.c.o
-[82/99] Building C object library/CMakeFiles/mbedcrypto.dir/threading.c.o
+[78/99] Building C object library/CMakeFiles/mbedcrypto.dir/ripemd160.c.o
+[79/99] Building C object library/CMakeFiles/mbedcrypto.dir/rsa_alt_helpers.c.o
+[80/99] Building C object library/CMakeFiles/mbedcrypto.dir/rsa.c.o
+[81/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha512.c.o
+[82/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha1.c.o
 [83/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha256.c.o
-[84/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha512.c.o
-[85/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha3.c.o
-[86/99] Building C object library/CMakeFiles/mbedcrypto.dir/version_features.c.o
-[87/99] Building C object library/CMakeFiles/mbedcrypto.dir/version.c.o
-[88/99] Building C object library/CMakeFiles/mbedcrypto.dir/timing.c.o
+[84/99] Building C object library/CMakeFiles/mbedcrypto.dir/threading.c.o
+[85/99] Building C object library/CMakeFiles/mbedcrypto.dir/version.c.o
+[86/99] Building C object library/CMakeFiles/mbedcrypto.dir/timing.c.o
+[87/99] Building C object library/CMakeFiles/mbedcrypto.dir/version_features.c.o
+[88/99] Building C object library/CMakeFiles/mbedcrypto.dir/sha3.c.o
 [89/99] Linking C static library library/libmbedcrypto.a
 [90/99] Building C object library/CMakeFiles/mbedx509.dir/pkcs7.c.o
 [91/99] Building C object library/CMakeFiles/mbedx509.dir/x509_create.c.o
-[92/99] Building C object library/CMakeFiles/mbedx509.dir/x509.c.o
-[93/99] Building C object library/CMakeFiles/mbedx509.dir/x509_crl.c.o
+[92/99] Building C object library/CMakeFiles/mbedx509.dir/x509_crl.c.o
+[93/99] Building C object library/CMakeFiles/mbedx509.dir/x509.c.o
 [94/99] Building C object library/CMakeFiles/mbedx509.dir/x509_csr.c.o
 [95/99] Building C object library/CMakeFiles/mbedx509.dir/x509write.c.o
-[96/99] Building C object library/CMakeFiles/mbedx509.dir/x509write_crt.c.o
-[97/99] Building C object library/CMakeFiles/mbedx509.dir/x509_crt.c.o
+[96/99] Building C object library/CMakeFiles/mbedx509.dir/x509_crt.c.o
+[97/99] Building C object library/CMakeFiles/mbedx509.dir/x509write_crt.c.o
 [98/99] Building C object library/CMakeFiles/mbedx509.dir/x509write_csr.c.o
 [99/99] Linking C static library library/libmbedx509.a
 -- The C compiler identification is AppleClang 21.0.0.21000101
@@ -150,7 +151,7 @@ CMake Warning (unused-cli):
 -- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
 -- Performing Test COMPILER_HAS_DEPRECATED_ATTR
 -- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
--- Configuring done (4.2s)
+-- Configuring done (5.6s)
 -- Generating done (0.0s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -159,24 +160,25 @@ CMake Warning (unused-cli):
 
 
 -- Build files have been written to: /Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/apple-auth
-[1/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/file_key/mutation.cpp.o
-[2/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/key_derivation.cpp.o
-[3/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/state.cpp.o
-[4/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/core.cpp.o
-[5/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/mac.cpp.o
-[6/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/otp.cpp.o
-[7/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/android.cpp.o
-[8/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/parameters.cpp.o
-[9/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/provisioning/mixer.cpp.o
-[10/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/provisioning/seed.cpp.o
-[11/18] Building CXX object CMakeFiles/apple_auth.dir/src/adi/provisioning.cpp.o
-[12/18] Building CXX object CMakeFiles/apple_auth.dir/src/api/c_api.cpp.o
-[13/18] Building CXX object CMakeFiles/apple_auth.dir/src/crypto/crypto.cpp.o
-[14/18] Building CXX object CMakeFiles/apple_auth.dir/src/crypto/session_crypto.cpp.o
-[15/18] Building CXX object CMakeFiles/apple_auth.dir/src/crypto/srp.cpp.o
-[16/18] Building CXX object CMakeFiles/apple_auth.dir/src/sap/certificate.cpp.o
-[17/18] Building CXX object CMakeFiles/apple_auth.dir/src/sap/session.cpp.o
-[18/18] Linking CXX static library libapple_auth.a
+[1/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/file_key/mutation.cpp.o
+[2/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/key_derivation.cpp.o
+[3/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/state.cpp.o
+[4/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/core.cpp.o
+[5/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/mac.cpp.o
+[6/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/otp.cpp.o
+[7/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/android.cpp.o
+[8/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/parameters.cpp.o
+[9/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/provisioning/mixer.cpp.o
+[10/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/provisioning/seed.cpp.o
+[11/19] Building CXX object CMakeFiles/apple_auth.dir/src/adi/provisioning.cpp.o
+[12/19] Building CXX object CMakeFiles/apple_auth.dir/src/api/c_api.cpp.o
+[13/19] Building CXX object CMakeFiles/apple_auth.dir/src/crypto/session_crypto.cpp.o
+[14/19] Building CXX object CMakeFiles/apple_auth.dir/src/crypto/crypto.cpp.o
+[15/19] Building CXX object CMakeFiles/apple_auth.dir/src/crypto/srp.cpp.o
+[16/19] Building CXX object CMakeFiles/apple_auth.dir/src/sap/certificate.cpp.o
+[17/19] Building CXX object CMakeFiles/apple_auth.dir/src/sap/session.cpp.o
+[18/19] Building CXX object CMakeFiles/apple_auth.dir/src/store/core.cpp.o
+[19/19] Linking CXX static library libapple_auth.a
 -- Install configuration: "Release"
 -- Installing: /Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/apple-auth-install/lib/libapple_auth.a
 -- Installing: /Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/apple-auth-install/include/apple_auth/core.hpp
@@ -221,8 +223,27 @@ libtool: warning: 'libmbedcrypto.a(threading.c.o)' has no symbols
  1231 |                         return got > 0 ? noErr : errSSLClosedAbort;
       |                                        ^ ~~~~~   ~~~~~~~~~~~~~~~~~
 1 warning generated.
-Undefined symbols for architecture arm64e:
-  "apple_auth::generate_kbsync(unsigned long long, std::__1::span<unsigned char const, 18446744073709551615ul>, std::__1::span<unsigned char const, 18446744073709551615ul>)", referenced from:
-      AnisetteState::build_kbsync_json(unsigned long long, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char>> const&) in redwood_anisetted-225c1a.o
-ld: symbol(s) not found for architecture arm64e
-clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+/Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/redwood_anisetted: Mach-O 64-bit executable arm64e
+/Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/redwood_fpdec:     Mach-O 64-bit executable arm64e
+/Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/redwood_bio_ctl:   Mach-O 64-bit executable arm64e
+/Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/redwood_anisetted:
+	/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5026.5.4)
+	/System/Library/Frameworks/Security.framework/Security (compatibility version 1.0.0, current version 61901.120.67)
+	/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+	/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5026.5.4)
+/Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/redwood_fpdec:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+/Users/runner/work/idroid-guest-ci/idroid-guest-ci/out/redwood_bio_ctl:
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+total 5232
+drwxr-xr-x   3 runner  staff       96 Dec 21 06:22 aa_inc
+drwxr-xr-x  13 runner  staff      416 Dec 21 06:22 apple-auth
+drwxr-xr-x   5 runner  staff      160 Dec 21 06:22 apple-auth-install
+-rw-r--r--   1 runner  staff  1564360 Dec 21 06:22 libapple_auth_arm64e.a
+drwxr-xr-x  14 runner  staff      448 Dec 21 06:22 mbedtls
+drwxr-xr-x   4 runner  staff      128 Dec 21 06:22 mbedtls-install
+-rwxr-xr-x   1 runner  staff   896288 Dec 21 06:22 redwood_anisetted
+-rwxr-xr-x   1 runner  staff   104304 Dec 21 06:22 redwood_bio_ctl
+-rwxr-xr-x   1 runner  staff   109008 Dec 21 06:22 redwood_fpdec
